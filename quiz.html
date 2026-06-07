@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Awareness Quiz</title>
+    <link rel="stylesheet" href="css/style.css">
+    
+</head>
+<body>
+
+    <nav>
+    <a href="index.html">Home</a>
+    <a href="why-it-matters.html">Why It Matters</a>
+    <a href="investigation.html">My Investigation</a>
+    <a href="influence.html">Influence</a>
+    <a href="whats missing.html">What's Missing?</a>
+    <a href="toolkit.html">Toolkit</a>
+    <a href="quiz.html">Quiz</a>
+</nav>
+
+    <section>
+
+        <h1>Digital Awareness Quiz</h1>
+
+        <p class="intro">
+            Test your Digital Awareness skills!
+        </p>
+
+        <div class="question">
+            <h3>1. What is the purpose of an algorithm?</h3>
+
+            <label><input type="radio" name="q1" value="0"> To create videos</label>
+            <label><input type="radio" name="q1" value="1"> To decide which content users see</label>
+            <label><input type="radio" name="q1" value="0"> To fact-check information</label>
+        </div>
+
+        <div class="question">
+            <h3>2. What should you do before sharing information online?</h3>
+
+            <label><input type="radio" name="q2" value="0"> Share immediately</label>
+            <label><input type="radio" name="q2" value="1"> Verify the source</label>
+            <label><input type="radio" name="q2" value="0"> Ignore the source</label>
+        </div>
+
+        <div class="question">
+            <h3>3. Why can social media influence opinions?</h3>
+
+            <label><input type="radio" name="q3" value="0"> It cannot influence opinions</label>
+            <label><input type="radio" name="q3" value="1"> It constantly exposes users to selected content</label>
+            <label><input type="radio" name="q3" value="0"> It only shows facts</label>
+        </div>
+
+        <div class="question">
+            <h3>4. What is misinformation?</h3>
+
+            <label><input type="radio" name="q4" value="0"> Reliable information</label>
+            <label><input type="radio" name="q4" value="1"> False or misleading information</label>
+            <label><input type="radio" name="q4" value="0"> Scientific evidence</label>
+        </div>
+
+        <button onclick="checkQuiz()">
+            Show My Score
+        </button>
+
+        <div id="result"></div>
+
+    </section>
+
+    <footer>
+
+        <h3>Think Critically.</h3>
+        <h3>Question Information.</h3>
+        <h3>Verify Before Sharing.</h3>
+
+    </footer>
+
+    <script>
+
+        function checkQuiz(){
+
+            let score = 0;
+
+            let answers = document.querySelectorAll("input[type='radio']:checked");
+
+            answers.forEach(answer => {
+                score += Number(answer.value);
+            });
+
+            let result = document.getElementById("result");
+
+            if(score === 4){
+                result.innerHTML =
+                "Excellent! You are highly digitally aware.";
+            }
+            else if(score >= 2){
+                result.innerHTML =
+                "Good job! Keep developing your critical thinking skills.";
+            }
+            else{
+                result.innerHTML =
+                "Keep learning! Digital awareness is an important skill.";
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
+

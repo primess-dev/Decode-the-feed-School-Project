@@ -1,0 +1,406 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Investigation #1 - ScrollSmart</title>
+<link rel="stylesheet" href="css/investigation1.css">
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#0a0a0a;
+    color:white;
+    min-height:100vh;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    padding:50px;
+}
+
+.header{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.header h1{
+    font-size:3rem;
+    color:#00f2ea;
+}
+
+.header p{
+    margin-top:10px;
+    opacity:.8;
+}
+
+.progress-container{
+    width:100%;
+    height:12px;
+    background:#222;
+    border-radius:20px;
+    overflow:hidden;
+    margin-bottom:40px;
+}
+
+.progress-bar{
+    width:0%;
+    height:100%;
+    background:linear-gradient(90deg,#ff0050,#00f2ea);
+    transition:.4s;
+}
+
+.video-box{
+    background:#181818;
+    padding:20px;
+    border-radius:20px;
+    text-align:center;
+    margin-bottom:40px;
+}
+
+video{
+    width:320px;
+    max-width:100%;
+    border-radius:20px;
+}
+
+.question{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.question h2{
+    margin-bottom:20px;
+}
+
+.answer-buttons{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.answer-buttons button{
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.answer-buttons button:hover{
+    transform:scale(1.05);
+}
+
+.yes{
+    background:#ff0050;
+    color:white;
+}
+
+.unsure{
+    background:#00f2ea;
+    color:black;
+}
+
+.no{
+    background:white;
+    color:black;
+}
+
+.hidden{
+    display:none;
+}
+
+.factors{
+    margin-top:40px;
+    background:#181818;
+    padding:30px;
+    border-radius:20px;
+}
+
+.factor{
+    background:#242424;
+    padding:15px;
+    margin:10px 0;
+    border-radius:15px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.factor:hover{
+    background:#303030;
+}
+
+.factor.selected{
+    background:#00f2ea;
+    color:black;
+    border:2px solid white;
+}
+
+.analysis{
+    margin-top:25px;
+    background:#101010;
+    padding:25px;
+    border-radius:15px;
+    min-height:180px;
+}
+
+.complete{
+    text-align:center;
+    margin-top:40px;
+}
+
+.complete button{
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    background:#00f2ea;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:20px;
+}
+
+#analyzeBtn{
+    background:#ff0050;
+    color:white;
+    margin-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+<h1>🔎 Investigation #1</h1>
+<p>Did this video catch your attention?</p>
+</div>
+
+<div class="progress-container">
+<div class="progress-bar" id="progress"></div>
+</div>
+
+<div class="video-box">
+
+<video controls autoplay muted loop>
+<source src="gene-editing-video.mp4" type="video/mp4">
+</video>
+
+</div>
+
+<div class="question">
+
+<h2>Did this video catch your attention?</h2>
+
+<div class="answer-buttons">
+
+<button class="yes" onclick="showFactors('yes')">
+YES
+</button>
+
+<button class="unsure" onclick="showFactors('unsure')">
+NOT SURE
+</button>
+
+<button class="no" onclick="showFactors('no')">
+NO
+</button>
+
+</div>
+
+</div>
+
+<div class="factors hidden" id="factors">
+
+<h2>What influenced your attention?</h2>
+
+<p>Select at least 3 factors.</p>
+
+<div class="factor" onclick="analyze('cat', this)">
+🐱 The Cat
+</div>
+
+<div class="factor" onclick="analyze('emotion', this)">
+❤️ The fast-paced pictures
+</div>
+
+<div class="factor" onclick="analyze('science', this)">
+🧬 Interesting Science Topic
+</div>
+
+<div class="factor" onclick="analyze('fast', this)">
+⚡ The Music
+</div>
+
+<div class="factor" onclick="analyze('question', this)">
+❓ Question Ending
+</div>
+
+<div class="factor" onclick="analyze('likes', this)">
+❤️ Number of Likes
+</div>
+
+<button id="analyzeBtn" onclick="evaluateFactors()">
+Analyze My Choices
+</button>
+
+<div class="analysis" id="analysis">
+Select at least 3 factors and then click "Analyze My Choices".
+</div>
+
+</div>
+
+<div class="complete hidden" id="complete">
+
+<h2>Investigation Complete</h2>
+
+<p>
+You have identified several techniques used to attract attention and encourage engagement.
+</p>
+
+<button onclick="location.href='investigation2.html'">
+Continue to Investigation #2 →
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+let discovered = [];
+let userAnswer = "";
+
+function showFactors(answer){
+
+    userAnswer = answer;
+
+    document.getElementById("factors")
+    .classList.remove("hidden");
+
+}
+
+function analyze(type, element){
+
+    const panel =
+    document.getElementById("analysis");
+
+    if(!element.classList.contains("selected")){
+
+        element.classList.add("selected");
+
+        discovered.push(type);
+
+    }
+
+    let progress =
+    (discovered.length / 6) * 100;
+
+    document.getElementById("progress")
+    .style.width = progress + "%";
+
+}
+
+function evaluateFactors(){
+
+    if(discovered.length < 3){
+
+        alert(
+        "Please select at least 3 factors."
+        );
+
+        return;
+    }
+
+    let result =
+    document.getElementById("analysis");
+
+    if(userAnswer === "yes"){
+
+        result.innerHTML = `
+        <h3>🎯 Investigation Result</h3>
+
+        <p>
+        You said this video caught your attention.
+        </p>
+
+        <p>
+        The content successfully used attention-grabbing techniques.
+        </p>
+
+        <p>
+        Common influences include emotional appeal,
+        curiosity, social proof and engagement triggers.
+        </p>
+
+        <p>
+        Recognizing these influences is the first step toward media literacy.
+        </p>
+        `;
+
+    }
+
+    if(userAnswer === "unsure"){
+
+        result.innerHTML = `
+        <h3>🤔 Investigation Result</h3>
+
+        <p>
+        You weren't sure whether the video caught your attention.
+        </p>
+
+        <p>
+        However, your selections show that the video uses
+        multiple engagement techniques.
+        </p>
+
+        <p>
+        These techniques can influence us even when we don't consciously notice them.
+        </p>
+        `;
+
+    }
+
+    if(userAnswer === "no"){
+
+        result.innerHTML = `
+        <h3>🛡 Investigation Result</h3>
+
+        <p>
+        You said this video did not catch your attention.
+        </p>
+
+        <p>
+        Not every technique works on every person.
+        </p>
+
+        <p>
+        However, the creator still used several strategies
+        designed to attract attention and encourage engagement.
+        </p>
+        `;
+
+    }
+
+    document.getElementById("complete")
+    .classList.remove("hidden");
+
+}
+
+</script>
+
+</body>
+</html>
+```
